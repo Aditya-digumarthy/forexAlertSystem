@@ -1,0 +1,101 @@
+2026-02-19 12:30:05.173 +05:30 [INF] Database migrations applied successfully
+2026-02-19 12:30:05.559 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 12:30:05.672 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 12:30:07.722 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 12:30:07.753 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 12:30:07.762 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 12:30:07.766 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 12:30:07.771 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 12:30:07.778 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 12:31:01.257 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 195.0091 ms
+2026-02-19 12:31:59.107 +05:30 [INF] HTTP GET /api/ticks/EURUSD responded 200 in 474.8160 ms
+2026-02-19 12:34:18.647 +05:30 [INF] Database migrations applied successfully
+2026-02-19 12:34:18.875 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 12:34:18.950 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 12:34:20.507 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 12:34:20.526 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 12:34:20.531 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 12:34:20.534 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 12:34:20.536 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 12:34:20.539 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 12:37:24.243 +05:30 [INF] Database migrations applied successfully
+2026-02-19 12:37:24.459 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 12:37:24.541 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 12:37:25.816 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 12:37:25.830 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 12:37:25.834 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 12:37:25.836 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 12:37:25.837 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 12:37:25.839 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 12:38:06.786 +05:30 [INF] HTTP GET /index.html responded 404 in 93.3248 ms
+2026-02-19 12:38:08.412 +05:30 [INF] HTTP GET /index.html responded 404 in 1.5064 ms
+2026-02-19 12:38:09.716 +05:30 [INF] HTTP GET /index.html responded 404 in 1.7570 ms
+2026-02-19 12:38:10.054 +05:30 [INF] HTTP GET /index.html responded 404 in 0.1531 ms
+2026-02-19 12:39:47.573 +05:30 [INF] Database migrations applied successfully
+2026-02-19 12:39:47.825 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 12:39:47.907 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 12:39:49.499 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 12:39:49.516 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 12:39:49.519 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 12:39:49.521 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 12:39:49.523 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 12:39:49.525 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 12:39:54.596 +05:30 [INF] HTTP GET /favicon.ico responded 404 in 98.1454 ms
+2026-02-19 12:39:57.808 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 121.8414 ms
+2026-02-19 12:39:57.894 +05:30 [INF] HTTP POST /hubs/forex/negotiate responded 200 in 65.8470 ms
+2026-02-19 12:39:57.940 +05:30 [INF] Client connected: f-LP92dPF4E7BlU35vpE6w, User: user-001
+2026-02-19 12:40:07.597 +05:30 [INF] User user-001 subscribed to Forex pair EURUSD
+2026-02-19 12:40:10.569 +05:30 [INF] User user-001 subscribed to Forex pair GBPUSD
+2026-02-19 12:40:11.605 +05:30 [INF] User user-001 subscribed to Forex pair USDJPY
+2026-02-19 12:40:34.563 +05:30 [INF] Client disconnected: f-LP92dPF4E7BlU35vpE6w, Reason: clean disconnect
+2026-02-19 12:40:34.575 +05:30 [INF] HTTP CONNECT /hubs/forex responded 200 in 36672.7573 ms
+2026-02-19 12:49:16.073 +05:30 [INF] Database migrations applied successfully
+2026-02-19 12:49:16.460 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 12:49:16.643 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 12:49:18.104 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 12:49:18.121 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 12:49:18.131 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 12:49:18.145 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 12:49:18.165 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 12:49:18.178 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 12:49:33.511 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 465.7309 ms
+2026-02-19 12:49:33.692 +05:30 [INF] HTTP POST /hubs/forex/negotiate responded 200 in 138.4907 ms
+2026-02-19 12:49:33.845 +05:30 [INF] Client connected: kIqlsba6ckPiRWLfafd98g, User: user-001
+2026-02-19 12:49:47.552 +05:30 [INF] User user-001 subscribed to Forex pair EURUSD
+2026-02-19 12:49:51.723 +05:30 [INF] User user-001 subscribed to Forex pair GBPUSD
+2026-02-19 12:49:53.599 +05:30 [INF] User user-001 subscribed to Forex pair USDJPY
+2026-02-19 12:52:17.337 +05:30 [INF] User user-001 unsubscribed from Forex pair USDJPY
+2026-02-19 12:56:28.468 +05:30 [INF] User user-001 subscribed to Forex pair USDJPY
+2026-02-19 12:57:26.733 +05:30 [INF] User user-001 unsubscribed from Forex pair USDJPY
+2026-02-19 13:02:44.124 +05:30 [INF] User user-001 subscribed to Forex pair USDJPY
+2026-02-19 13:07:14.635 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 3.6048 ms
+2026-02-19 13:19:57.902 +05:30 [INF] Database migrations applied successfully
+2026-02-19 13:19:58.174 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 13:19:58.271 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 13:19:59.737 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 13:19:59.753 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 13:19:59.757 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 13:19:59.759 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 13:19:59.762 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 13:19:59.763 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 13:21:36.100 +05:30 [INF] Database migrations applied successfully
+2026-02-19 13:21:36.351 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 13:21:36.439 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 13:21:37.829 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 13:21:37.847 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 13:21:37.857 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 13:21:37.864 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 13:21:37.870 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 13:21:37.877 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 13:22:14.044 +05:30 [INF] Database migrations applied successfully
+2026-02-19 13:22:14.232 +05:30 [INF] ForexAlertSystem started successfully 🚀
+2026-02-19 13:22:14.331 +05:30 [INF] ForexBroadcastService started — broadcasting every 500ms
+2026-02-19 13:22:15.711 +05:30 [INF] Connected to Finnhub WebSocket
+2026-02-19 13:22:15.760 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:EUR_USD
+2026-02-19 13:22:15.769 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:GBP_USD
+2026-02-19 13:22:15.773 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_JPY
+2026-02-19 13:22:15.780 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:USD_CHF
+2026-02-19 13:22:15.786 +05:30 [INF] Subscribed to Finnhub symbol: OANDA:AUD_USD
+2026-02-19 13:22:29.792 +05:30 [INF] HTTP POST /api/auth/login responded 200 in 408.5722 ms
+2026-02-19 13:22:29.980 +05:30 [INF] HTTP POST /hubs/forex/negotiate responded 200 in 134.5785 ms
+2026-02-19 13:22:30.074 +05:30 [INF] Client connected: ug8uGC15rdAeIsC0Q7Ritw, User: user-001

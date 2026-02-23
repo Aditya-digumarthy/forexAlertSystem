@@ -1,0 +1,343 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\services\\forexbroadcastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\services\\forexbroadcastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\controllers\\tickscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\controllers\\tickscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\hubs\\forexhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\hubs\\forexhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\controllers\\subscriptionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\controllers\\subscriptionscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\data\\entities\\forexpricetick.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\data\\entities\\forexpricetick.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\models\\finnhubtrademessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\models\\finnhubtrademessage.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\services\\finnhubingestservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\services\\finnhubingestservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\data\\entities\\subscriptionaudit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\data\\entities\\subscriptionaudit.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\cqrs\\commands\\unsubscribefromsymbolcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\cqrs\\commands\\unsubscribefromsymbolcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\cqrs\\commands\\subscribetosymbolcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\cqrs\\commands\\subscribetosymbolcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\cqrs\\commands\\savepricetickcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\cqrs\\commands\\savepricetickcommand.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\cqrs\\queries\\getrecentticksquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\cqrs\\queries\\getrecentticksquery.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\models\\loginrequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|c:\\users\\adityadigumarthy\\source\\repos\\forexalertsystem\\forexalertsystem\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{DCC43C2C-911E-4D4A-AA7E-B3DEEFC7C651}|ForexAlertSystem\\ForexAlertSystem.csproj|solutionrelative:forexalertsystem\\data\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:35:37.977Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\appsettings.json",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\appsettings.json",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\appsettings.json",
+              "RelativeToolTip": "ForexAlertSystem\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-19T06:53:14.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\wwwroot\\index.html",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\wwwroot\\index.html",
+              "RelativeToolTip": "ForexAlertSystem\\wwwroot\\index.html",
+              "ViewState": "AgIAAHEDAAAAAAAAAAAkwH0DAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-19T07:05:23.773Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "SubscriptionsController.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\SubscriptionsController.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Controllers\\SubscriptionsController.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\SubscriptionsController.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Controllers\\SubscriptionsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:36:08.69Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TicksController.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\TicksController.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Controllers\\TicksController.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Controllers\\TicksController.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Controllers\\TicksController.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAswCEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:35:56.465Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "ForexHub.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Hubs\\ForexHub.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Hubs\\ForexHub.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Hubs\\ForexHub.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Hubs\\ForexHub.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:36:31.067Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ForexBroadcastService.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Services\\ForexBroadcastService.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Services\\ForexBroadcastService.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Services\\ForexBroadcastService.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Services\\ForexBroadcastService.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:40:02.307Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Program.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Program.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Program.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:54:53.573Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ForexPriceTick.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\Entities\\ForexPriceTick.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Data\\Entities\\ForexPriceTick.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\Entities\\ForexPriceTick.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Data\\Entities\\ForexPriceTick.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:38:56.468Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UnsubscribeFromSymbolCommand.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\UnsubscribeFromSymbolCommand.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\CQRS\\Commands\\UnsubscribeFromSymbolCommand.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\UnsubscribeFromSymbolCommand.cs",
+              "RelativeToolTip": "ForexAlertSystem\\CQRS\\Commands\\UnsubscribeFromSymbolCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:37:23.696Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "FinnhubIngestService.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Services\\FinnhubIngestService.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Services\\FinnhubIngestService.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Services\\FinnhubIngestService.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Services\\FinnhubIngestService.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAwAAAAkAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:39:51.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "FinnhubTradeMessage.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Models\\FinnhubTradeMessage.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Models\\FinnhubTradeMessage.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Models\\FinnhubTradeMessage.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Models\\FinnhubTradeMessage.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:40:45.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SubscriptionAudit.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\Entities\\SubscriptionAudit.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Data\\Entities\\SubscriptionAudit.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\Entities\\SubscriptionAudit.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Data\\Entities\\SubscriptionAudit.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAiwBIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:39:10.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "SubscribeToSymbolCommand.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\SubscribeToSymbolCommand.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\CQRS\\Commands\\SubscribeToSymbolCommand.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\SubscribeToSymbolCommand.cs",
+              "RelativeToolTip": "ForexAlertSystem\\CQRS\\Commands\\SubscribeToSymbolCommand.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:37:08.837Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "SavePriceTickCommand.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\SavePriceTickCommand.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\CQRS\\Commands\\SavePriceTickCommand.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Commands\\SavePriceTickCommand.cs",
+              "RelativeToolTip": "ForexAlertSystem\\CQRS\\Commands\\SavePriceTickCommand.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAQwB4AAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:37:33.028Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "20260219065909_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Migrations\\20260219065909_InitialCreate.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAQwCUAAABiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:59:09.479Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "GetRecentTicksQuery.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Queries\\GetRecentTicksQuery.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\CQRS\\Queries\\GetRecentTicksQuery.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\CQRS\\Queries\\GetRecentTicksQuery.cs",
+              "RelativeToolTip": "ForexAlertSystem\\CQRS\\Queries\\GetRecentTicksQuery.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:37:51.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "LoginRequest.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Models\\LoginRequest.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Models\\LoginRequest.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Models\\LoginRequest.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Models\\LoginRequest.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:40:30.788Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "ForexAlertSystem\\Data\\AppDbContext.cs",
+              "ToolTip": "C:\\Users\\AdityaDigumarthy\\source\\repos\\ForexAlertSystem\\ForexAlertSystem\\Data\\AppDbContext.cs",
+              "RelativeToolTip": "ForexAlertSystem\\Data\\AppDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-19T06:38:25.85Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

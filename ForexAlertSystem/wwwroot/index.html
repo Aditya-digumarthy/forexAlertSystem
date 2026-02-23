@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ForexAlert — Live Trading Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:       #0a0a08;
+    --surface:  #111110;
+    --surface2: #1a1a17;
+    --border:   #2a2a24;
+    --gold:     #c9a84c;
+    --gold2:    #e8c96d;
+    --gold-dim: rgba(201,168,76,0.15);
+    --green:    #4caf82;
+    --red:      #e05c5c;
+    --blue:     #5c8fe0;
+    --text:     #e8e4d8;
+    --muted:    #6b6860;
+    --muted2:   #4a4845;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* Gold radial glow top left */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -300px;
+    left: -300px;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.04) 0%, transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--gold);
+    position: relative;
+  }
+
+  .brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  .brand-name span {
+    color: var(--gold);
+  }
+
+  .brand-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  .connection-status {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  .status-pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--muted2);
+    transition: all 0.4s;
+  }
+
+  .status-pip.live {
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: breathe 2s ease-in-out infinite;
+  }
+
+  .status-pip.error { background: var(--red); }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  /* ── LOGIN ── */
+  .login-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+  }
+
+  .login-card {
+    width: 420px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 40px;
+    position: relative;
+  }
+
+  .login-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .login-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .login-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .login-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .field input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 11px 14px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+  }
+
+  .field input:focus {
+    border-color: var(--gold);
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--gold);
+    border: none;
+    color: #0a0a08;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .login-btn:hover {
+    background: var(--gold2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.2);
+  }
+
+  .login-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .err-box {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid rgba(224,92,92,0.3);
+    background: rgba(224,92,92,0.05);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--red);
+    display: none;
+  }
+
+  /* ── DASHBOARD ── */
+  .dashboard { display: none; }
+  .dashboard.show { display: block; }
+
+  /* User bar */
+  .user-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-bottom: 24px;
+  }
+
+  .user-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .user-avatar {
+    width: 34px;
+    height: 34px;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    color: var(--gold);
+  }
+
+  .user-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .user-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .logout-btn {
+    padding: 7px 16px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .logout-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* Stats row */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    margin-bottom: 24px;
+    border: 1px solid var(--border);
+  }
+
+  .stat-box {
+    background: var(--surface);
+    padding: 18px 22px;
+  }
+
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .stat-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 26px;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: -1px;
+  }
+
+  .stat-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted2);
+    margin-top: 4px;
+  }
+
+  /* Two column layout */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* Symbol panel */
+  .symbol-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .panel-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .panel-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .symbol-list {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sym-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .sym-row::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: var(--gold);
+    transform: scaleY(0);
+    transition: transform 0.2s;
+  }
+
+  .sym-row:hover { border-color: var(--muted2); }
+  .sym-row:hover::before { transform: scaleY(1); }
+
+  .sym-row.active {
+    border-color: var(--gold);
+    background: var(--gold-dim);
+  }
+
+  .sym-row.active::before { transform: scaleY(1); }
+
+  .sym-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .sym-row.active .sym-name { color: var(--gold); }
+
+  .sym-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+  }
+
+  .sym-row.active .sym-tag {
+    color: var(--gold);
+    border-color: rgba(201,168,76,0.3);
+  }
+
+  /* Price cards area */
+  .prices-area {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .price-card {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    animation: cardSlide 0.35s ease forwards;
+  }
+
+  @keyframes cardSlide {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .price-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .price-card.flash::after { opacity: 1; }
+  .price-card.up { border-color: rgba(76,175,130,0.4); }
+  .price-card.down { border-color: rgba(224,92,92,0.4); }
+
+  .pc-pair {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .pc-live {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--green);
+    border: 1px solid rgba(76,175,130,0.3);
+    padding: 2px 7px;
+  }
+
+  .pc-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    transition: color 0.3s;
+  }
+
+  .pc-price.up { color: var(--green); }
+  .pc-price.down { color: var(--red); }
+
+  .pc-bidask {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .ba-box {
+    background: var(--bg);
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+  }
+
+  .ba-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 3px;
+  }
+
+  .ba-val {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .ba-val.bid { color: var(--red); }
+  .ba-val.ask { color: var(--green); }
+
+  .pc-spread {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+  }
+
+  .pc-spread span { color: var(--gold); }
+
+  .pc-dir {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    margin-top: 8px;
+  }
+
+  .pc-dir.up { color: var(--green); }
+  .pc-dir.down { color: var(--red); }
+
+  /* Empty state */
+  .empty-cards {
+    border: 1px dashed var(--border);
+    padding: 48px;
+    text-align: center;
+  }
+
+  .empty-icon {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--muted2);
+    margin-bottom: 12px;
+  }
+
+  .empty-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* Live feed */
+  .feed-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .feed-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .live-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--green);
+  }
+
+  .live-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: breathe 1s infinite;
+  }
+
+  .feed-table-head {
+    display: grid;
+    grid-template-columns: 90px 110px 110px 110px 1fr 80px;
+    gap: 8px;
+    padding: 8px 18px;
+    border-bottom: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--muted2);
+    text-transform: uppercase;
+  }
+
+  .feed-body {
+    height: 200px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .feed-row {
+    display: grid;
+    grid-template-columns: 90px 110px 110px 110px 1fr 80px;
+    gap: 8px;
+    padding: 9px 18px;
+    border-bottom: 1px solid rgba(42,42,36,0.5);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    animation: rowIn 0.25s ease;
+    transition: background 0.15s;
+  }
+
+  .feed-row:hover { background: var(--surface2); }
+
+  @keyframes rowIn {
+    from { opacity: 0; background: rgba(201,168,76,0.05); }
+    to   { opacity: 1; background: transparent; }
+  }
+
+  .fr-sym { color: var(--gold); font-weight: 500; }
+  .fr-price { color: var(--text); }
+  .fr-bid { color: var(--red); }
+  .fr-ask { color: var(--green); }
+  .fr-spread { color: var(--muted); }
+  .fr-time { color: var(--muted); text-align: right; }
+  .fr-dir.up { color: var(--green); }
+  .fr-dir.down { color: var(--red); }
+
+  /* Log panel */
+  .log-panel {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    margin-top: 16px;
+  }
+
+  .log-body {
+    height: 130px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    padding: 8px 0;
+  }
+
+  .log-row {
+    padding: 5px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    animation: rowIn 0.2s ease;
+    display: flex;
+    gap: 10px;
+  }
+
+  .log-row .lt { color: var(--blue); flex-shrink: 0; }
+  .log-row.ok .lm { color: var(--green); }
+  .log-row.er .lm { color: var(--red); }
+  .log-row.wn .lm { color: var(--gold); }
+  .log-row.if .lm { color: var(--text); }
+
+  .clear-btn {
+    padding: 5px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .clear-btn:hover { border-color: var(--muted); color: var(--text); }
+
+  .empty-feed {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted2);
+    letter-spacing: 1px;
+  }
+
+  @media(max-width: 800px) {
+    .main-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: repeat(2,1fr); }
+    .feed-table-head, .feed-row { grid-template-columns: 80px 100px 100px 1fr 70px; }
+    .fr-spread { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-mark">F</div>
+      <div>
+        <div class="brand-name">Forex<span>Alert</span></div>
+        <div class="brand-sub">Real-Time Notification System</div>
+      </div>
+    </div>
+    <div class="connection-status">
+      <div class="status-pill">
+        <div class="status-pip" id="pip"></div>
+        <span id="pipText">OFFLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <div class="login-wrap" id="loginWrap">
+    <div class="login-card">
+      <div class="login-eyebrow">Secure Access</div>
+      <div class="login-title">Sign in to<br/>your terminal</div>
+      <div class="login-desc">// jwt bearer · signalr · live forex</div>
+
+      <div class="field">
+        <label>API Base URL</label>
+        <input id="baseUrl" type="text" value="https://localhost:7113" />
+      </div>
+      <div class="field">
+        <label>Username</label>
+        <input id="uname" type="text" value="admin"/>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input id="pwd" type="password" value="admin123"/>
+      </div>
+
+      <button class="login-btn" id="loginBtn" onclick="doLogin()">
+        Access Terminal
+      </button>
+      <div class="err-box" id="errBox"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="dashboard" id="dash">
+
+    <!-- User bar -->
+    <div class="user-bar">
+      <div class="user-left">
+        <div class="user-avatar" id="uAvatar">A</div>
+        <div>
+          <div class="user-name" id="uName">Admin</div>
+          <div class="user-meta">JWT AUTHENTICATED · SIGNALR CONNECTED</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Disconnect</button>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-label">Total Ticks</div>
+        <div class="stat-val" id="sTicks">0</div>
+        <div class="stat-sub">received via SignalR</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Active Pairs</div>
+        <div class="stat-val" id="sSubs">0</div>
+        <div class="stat-sub">subscribed symbols</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Updates / sec</div>
+        <div class="stat-val" id="sUps">0</div>
+        <div class="stat-sub">broadcast cadence</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Handshake</div>
+        <div class="stat-val" id="sLatency">--</div>
+        <div class="stat-sub">ms connection time</div>
+      </div>
+    </div>
+
+    <!-- Main grid -->
+    <div class="main-grid">
+
+      <!-- Symbol selector -->
+      <div class="symbol-panel">
+        <div class="panel-head">
+          <div class="panel-title">Forex Pairs</div>
+          <div class="panel-title" style="color:var(--muted)">CLICK TO SUB</div>
+        </div>
+        <div class="symbol-list">
+          <div class="sym-row" id="chip-EURUSD" onclick="toggleSym('EURUSD')">
+            <span class="sym-name">EUR / USD</span>
+            <span class="sym-tag">INACTIVE</span>
+          </div>
+          <div class="sym-row" id="chip-GBPUSD" onclick="toggleSym('GBPUSD')">
+            <span class="sym-name">GBP / USD</span>
+            <span class="sym-tag">INACTIVE</span>
+          </div>
+          <div class="sym-row" id="chip-USDJPY" onclick="toggleSym('USDJPY')">
+            <span class="sym-name">USD / JPY</span>
+            <span class="sym-tag">INACTIVE</span>
+          </div>
+          <div class="sym-row" id="chip-USDCHF" onclick="toggleSym('USDCHF')">
+            <span class="sym-name">USD / CHF</span>
+            <span class="sym-tag">INACTIVE</span>
+          </div>
+          <div class="sym-row" id="chip-AUDUSD" onclick="toggleSym('AUDUSD')">
+            <span class="sym-name">AUD / USD</span>
+            <span class="sym-tag">INACTIVE</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: cards + feed -->
+      <div class="prices-area">
+
+        <!-- Price cards -->
+        <div class="cards-grid" id="cardsGrid">
+          <div class="empty-cards" id="emptyCards">
+            <div class="empty-icon">◈</div>
+            <div class="empty-text">SELECT A FOREX PAIR<br/>TO BEGIN STREAMING</div>
+          </div>
+        </div>
+
+        <!-- Live feed -->
+        <div class="feed-panel">
+          <div class="feed-head">
+            <div class="panel-title">Live Price Feed</div>
+            <div class="live-badge">
+              <div class="live-dot"></div>
+              STREAMING · 500MS
+            </div>
+          </div>
+          <div class="feed-table-head">
+            <span>PAIR</span>
+            <span>PRICE</span>
+            <span>BID</span>
+            <span>ASK</span>
+            <span>SPREAD</span>
+            <span style="text-align:right">TIME</span>
+          </div>
+          <div class="feed-body" id="feedBody">
+            <div class="empty-feed">// awaiting subscription</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Log panel -->
+    <div class="log-panel">
+      <div class="feed-head">
+        <div class="panel-title">System Log</div>
+        <button class="clear-btn" onclick="clearLog()">CLEAR</button>
+      </div>
+      <div class="log-body" id="logBody"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ── STATE ──
+let conn = null, token = null, base = '';
+let subs = new Set(), prices = {}, ticks = 0, ups = 0, feedRows = 0;
+
+// ── LOGGING ──
+function log(msg, type = 'if') {
+  const b = document.getElementById('logBody');
+  const t = new Date().toLocaleTimeString('en-US', { hour12: false });
+  const r = document.createElement('div');
+  r.className = `log-row ${type}`;
+  r.innerHTML = `<span class="lt">[${t}]</span><span class="lm">${msg}</span>`;
+  b.insertBefore(r, b.firstChild);
+  while (b.children.length > 120) b.removeChild(b.lastChild);
+}
+
+function clearLog() { document.getElementById('logBody').innerHTML = ''; }
+
+// ── STATUS ──
+function setStatus(txt, live, err) {
+  document.getElementById('pipText').textContent = txt;
+  const p = document.getElementById('pip');
+  p.className = 'status-pip' + (live ? ' live' : err ? ' error' : '');
+}
+
+// ── LOGIN ──
+async function doLogin() {
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('errBox');
+  base = document.getElementById('baseUrl').value.trim().replace(/\/$/, '');
+  const u = document.getElementById('uname').value.trim();
+  const p = document.getElementById('pwd').value.trim();
+
+  btn.disabled = true;
+  btn.textContent = 'Connecting...';
+  err.style.display = 'none';
+
+  try {
+    const res = await fetch(`${base}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: u, password: p })
+    });
+
+    if (!res.ok) throw new Error('Invalid credentials');
+
+    const data = await res.json();
+    token = data.token;
+
+    document.getElementById('uAvatar').textContent = u[0].toUpperCase();
+    document.getElementById('uName').textContent = u;
+    document.getElementById('loginWrap').style.display = 'none';
+    document.getElementById('dash').classList.add('show');
+
+    log(`✓ Authenticated as ${u} (${data.userId})`, 'ok');
+    log(`✓ JWT token issued — expires in ${data.expiresIn}s`, 'ok');
+
+    await connectHub();
+
+  } catch (e) {
+    err.textContent = `Error: ${e.message} — check Base URL and credentials`;
+    err.style.display = 'block';
+    log(`✗ Login failed: ${e.message}`, 'er');
+    btn.disabled = false;
+    btn.textContent = 'Access Terminal';
+  }
+}
+
+// ── SIGNALR ──
+async function connectHub() {
+  log(`Connecting to SignalR hub: ${base}/hubs/forex`, 'if');
+
+  conn = new signalR.HubConnectionBuilder()
+    .withUrl(`${base}/hubs/forex?access_token=${token}`)
+    .withAutomaticReconnect([0, 2000, 5000, 10000])
+    .configureLogging(signalR.LogLevel.Warning)
+    .build();
+
+  conn.on('PriceUpdate', d => {
+    ticks++; ups++;
+    document.getElementById('sTicks').textContent = ticks.toLocaleString();
+    handleUpdate(d);
+  });
+
+  conn.on('Subscribed',   s => log(`✓ Server confirmed subscription → ${s}`, 'ok'));
+  conn.on('Unsubscribed', s => log(`✓ Server confirmed unsubscription → ${s}`, 'wn'));
+
+  conn.onreconnecting(() => { setStatus('RECONNECTING', false, false); log('Reconnecting...', 'wn'); });
+  conn.onreconnected(() => {
+    setStatus('LIVE', true, false);
+    log('✓ Reconnected', 'ok');
+    subs.forEach(s => conn.invoke('SubscribeToSymbol', s));
+  });
+  conn.onclose(() => { setStatus('OFFLINE', false, false); log('✗ Connection closed', 'er'); });
+
+  try {
+    const t0 = Date.now();
+    await conn.start();
+    const ms = Date.now() - t0;
+    setStatus('LIVE', true, false);
+    document.getElementById('sLatency').textContent = ms;
+    log(`✓ SignalR connected (${ms}ms handshake)`, 'ok');
+    log('Ready — select a Forex pair from the left panel', 'if');
+  } catch (e) {
+    setStatus('ERROR', false, true);
+    log(`✗ SignalR failed: ${e.message}`, 'er');
+    log('Ensure API is running and certificate is trusted', 'wn');
+  }
+}
+
+// ── SUBSCRIBE ──
+async function toggleSym(sym) {
+  if (!conn || conn.state !== signalR.HubConnectionState.Connected) {
+    log('Not connected to hub', 'er'); return;
+  }
+
+  const chip = document.getElementById(`chip-${sym}`);
+  const tag  = chip.querySelector('.sym-tag');
+
+  if (subs.has(sym)) {
+    await conn.invoke('UnsubscribeFromSymbol', sym);
+    subs.delete(sym);
+    chip.classList.remove('active');
+    tag.textContent = 'INACTIVE';
+    removeCard(sym);
+    log(`Unsubscribed from ${sym}`, 'wn');
+  } else {
+    await conn.invoke('SubscribeToSymbol', sym);
+    subs.add(sym);
+    chip.classList.add('active');
+    tag.textContent = 'LIVE';
+    createCard(sym);
+    log(`Subscribing to ${sym}...`, 'if');
+  }
+
+  document.getElementById('sSubs').textContent = subs.size;
+}
+
+// ── CARDS ──
+function createCard(sym) {
+  document.getElementById('emptyCards')?.remove();
+  if (document.getElementById(`card-${sym}`)) return;
+
+  const g = document.getElementById('cardsGrid');
+  const c = document.createElement('div');
+  c.className = 'price-card';
+  c.id = `card-${sym}`;
+  c.innerHTML = `
+    <div class="pc-pair">
+      <span>${sym.slice(0,3)} / ${sym.slice(3)}</span>
+      <span class="pc-live">LIVE</span>
+    </div>
+    <div class="pc-price" id="pp-${sym}">-.----</div>
+    <div class="pc-bidask">
+      <div class="ba-box">
+        <div class="ba-label">BID</div>
+        <div class="ba-val bid" id="pb-${sym}">-.----</div>
+      </div>
+      <div class="ba-box">
+        <div class="ba-label">ASK</div>
+        <div class="ba-val ask" id="pa-${sym}">-.----</div>
+      </div>
+    </div>
+    <div class="pc-spread">SPREAD <span id="ps-${sym}">--</span> pips</div>
+    <div class="pc-dir" id="pd-${sym}"></div>
+  `;
+  g.appendChild(c);
+}
+
+function removeCard(sym) {
+  document.getElementById(`card-${sym}`)?.remove();
+  delete prices[sym];
+  if (document.getElementById('cardsGrid').children.length === 0) {
+    const g = document.getElementById('cardsGrid');
+    const e = document.createElement('div');
+    e.className = 'empty-cards'; e.id = 'emptyCards';
+    e.innerHTML = '<div class="empty-icon">◈</div><div class="empty-text">SELECT A FOREX PAIR<br/>TO BEGIN STREAMING</div>';
+    g.appendChild(e);
+  }
+}
+
+// ── PRICE UPDATE ──
+function handleUpdate(d) {
+  const { symbol, price, bid, ask, spread, timestamp } = d;
+  if (!subs.has(symbol)) return;
+
+  const prev = prices[symbol];
+  const dir  = prev ? (price > prev ? 'up' : price < prev ? 'down' : '') : '';
+  prices[symbol] = price;
+
+  const fmt = (v, dp = 5) => parseFloat(v).toFixed(dp);
+
+  // Update card
+  const pp = document.getElementById(`pp-${symbol}`);
+  const pb = document.getElementById(`pb-${symbol}`);
+  const pa = document.getElementById(`pa-${symbol}`);
+  const ps = document.getElementById(`ps-${symbol}`);
+  const pd = document.getElementById(`pd-${symbol}`);
+  const card = document.getElementById(`card-${symbol}`);
+
+  if (pp) {
+    pp.textContent = fmt(price);
+    pp.className   = `pc-price ${dir}`;
+  }
+  if (pb) pb.textContent = fmt(bid);
+  if (pa) pa.textContent = fmt(ask);
+  if (ps) ps.textContent = fmt(spread, 5);
+  if (pd) {
+    pd.className = `pc-dir ${dir}`;
+    pd.textContent = dir === 'up' ? '▲ Rising' : dir === 'down' ? '▼ Falling' : '';
+  }
+  if (card) {
+    card.className = `price-card ${dir}`;
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 400);
+  }
+
+  addFeedRow(symbol, price, bid, ask, spread, dir, timestamp);
+}
+
+// ── FEED ──
+function addFeedRow(sym, price, bid, ask, spread, dir, ts) {
+  const b = document.getElementById('feedBody');
+
+  // Remove empty state
+  const empty = b.querySelector('.empty-feed');
+  if (empty) empty.remove();
+
+  feedRows++;
+  const arrow = dir === 'up' ? '▲' : dir === 'down' ? '▼' : '●';
+  const time  = new Date(ts).toLocaleTimeString('en-US', { hour12: false });
+
+  const r = document.createElement('div');
+  r.className = 'feed-row';
+  r.innerHTML = `
+    <span class="fr-sym">${sym}</span>
+    <span class="fr-price">${parseFloat(price).toFixed(5)}</span>
+    <span class="fr-bid">${parseFloat(bid).toFixed(5)}</span>
+    <span class="fr-ask">${parseFloat(ask).toFixed(5)}</span>
+    <span class="fr-spread">${parseFloat(spread).toFixed(5)}</span>
+    <span class="fr-time fr-dir ${dir}">${arrow} ${time}</span>
+  `;
+  b.insertBefore(r, b.firstChild);
+  while (b.children.length > 150) b.removeChild(b.lastChild);
+}
+
+// ── UPS COUNTER ──
+setInterval(() => {
+  document.getElementById('sUps').textContent = ups;
+  ups = 0;
+}, 1000);
+
+// ── LOGOUT ──
+async function doLogout() {
+  if (conn) await conn.stop();
+  token = null; subs.clear(); prices = {}; ticks = 0; feedRows = 0;
+  document.getElementById('cardsGrid').innerHTML = '<div class="empty-cards" id="emptyCards"><div class="empty-icon">◈</div><div class="empty-text">SELECT A FOREX PAIR<br/>TO BEGIN STREAMING</div></div>';
+  document.getElementById('feedBody').innerHTML  = '<div class="empty-feed">// awaiting subscription</div>';
+  document.getElementById('dash').classList.remove('show');
+  document.getElementById('loginWrap').style.display = 'flex';
+  document.getElementById('loginBtn').disabled = false;
+  document.getElementById('loginBtn').textContent = 'Access Terminal';
+  document.querySelectorAll('.sym-row').forEach(r => { r.classList.remove('active'); r.querySelector('.sym-tag').textContent = 'INACTIVE'; });
+  setStatus('OFFLINE', false, false);
+}
+
+// Enter key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('loginWrap').style.display !== 'none')
+    doLogin();
+});
+</script>
+</body>
+</html>
